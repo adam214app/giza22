@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ترشيد الطاقة في المنشآت التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+
+  :root {
+  --bg: #f5efe4;
+  --surface: rgba(255, 250, 241, 0.86);
+  --surface-strong: #fffaf3;
+  --text: #23302d;
+  --muted: #5d6d68;
+  --primary: #1f6a56;
+  --secondary: #d69237;
+  --line: rgba(35, 48, 45, 0.12);
+  --shadow: 0 24px 60px rgba(31, 54, 48, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Cairo", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(214, 146, 55, 0.2), transparent 24%),
+    radial-gradient(circle at left center, rgba(31, 106, 86, 0.12), transparent 22%),
+    linear-gradient(180deg, #f8f3ea 0%, #efe5d7 100%);
+  min-height: 100vh;
+}
+
+body.loading-active {
+  overflow: hidden;
+}
+
+body,
+.hero,
+.article-section,
+.tips-section,
+.thanks-section,
+.stat-card,
+.article-card,
+.tip-box,
+.thanks-card,
+.image-card,
+.hero-visual-frame,
+.brand,
+.top-link,
+.thanks-placeholder {
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+body.night-mode {
+  --surface: rgba(19, 27, 40, 0.82);
+  --surface-strong: #182131;
+  --text: #edf3ff;
+  --muted: #b2bfd6;
+  --primary: #90d8c0;
+  --secondary: #f3c979;
+  --line: rgba(237, 243, 255, 0.14);
+  --shadow: 0 24px 60px rgba(5, 10, 18, 0.38);
+  background:
+    radial-gradient(circle at top right, rgba(93, 136, 255, 0.2), transparent 24%),
+    radial-gradient(circle at left center, rgba(53, 210, 180, 0.12), transparent 22%),
+    linear-gradient(180deg, #0d1420 0%, #121b28 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+
+.page-content {
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+body.loading-active .page-content {
+  opacity: 0;
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top right, rgba(214, 146, 55, 0.24), transparent 24%),
+    radial-gradient(circle at left center, rgba(31, 106, 86, 0.18), transparent 22%),
+    linear-gradient(180deg, #f8f3ea 0%, #efe5d7 100%);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 36px;
+  border-radius: 32px;
+  background: rgba(255, 250, 241, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.loading-title {
+  margin: 0;
+  color: #000;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.loading-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* From Uiverse.io by mobinkakei */
+.loader {
+  --path: #2f3545;
+  --dot: #5628ee;
+  --duration: 3s;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  display: inline-block;
+  margin: 0 16px;
+}
+
+.loader:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  display: block;
+  background: var(--dot);
+  top: 37px;
+  left: 19px;
+  transform: translate(-18px, -18px);
+  animation: dotRect var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+}
+
+.loader svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loader svg rect,
+.loader svg polygon,
+.loader svg circle {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.loader svg polygon {
+  stroke-dasharray: 145 76 145 76;
+  stroke-dashoffset: 0;
+  animation: pathTriangle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+}
+
+.loader svg rect {
+  stroke-dasharray: 192 64 192 64;
+  stroke-dashoffset: 0;
+  animation: pathRect 3s cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+}
+
+.loader svg circle {
+  stroke-dasharray: 150 50 150 50;
+  stroke-dashoffset: 75;
+  animation: pathCircle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+}
+
+.loader.triangle {
+  width: 48px;
+}
+
+.loader.triangle:before {
+  left: 21px;
+  transform: translate(-10px, -18px);
+  animation: dotTriangle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+}
+
+@keyframes pathTriangle {
+  33% {
+    stroke-dashoffset: 74;
+  }
+
+  66% {
+    stroke-dashoffset: 147;
+  }
+
+  100% {
+    stroke-dashoffset: 221;
+  }
+}
+
+@keyframes dotTriangle {
+  33% {
+    transform: translate(0, 0);
+  }
+
+  66% {
+    transform: translate(10px, -18px);
+  }
+
+  100% {
+    transform: translate(-10px, -18px);
+  }
+}
+
+@keyframes pathRect {
+  25% {
+    stroke-dashoffset: 64;
+  }
+
+  50% {
+    stroke-dashoffset: 128;
+  }
+
+  75% {
+    stroke-dashoffset: 192;
+  }
+
+  100% {
+    stroke-dashoffset: 256;
+  }
+}
+
+@keyframes dotRect {
+  25% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(18px, -18px);
+  }
+
+  75% {
+    transform: translate(0, -36px);
+  }
+
+  100% {
+    transform: translate(-18px, -18px);
+  }
+}
+
+@keyframes pathCircle {
+  25% {
+    stroke-dashoffset: 125;
+  }
+
+  50% {
+    stroke-dashoffset: 175;
+  }
+
+  75% {
+    stroke-dashoffset: 225;
+  }
+
+  100% {
+    stroke-dashoffset: 275;
+  }
+}
+
+.hero,
+.article-section,
+.tips-section,
+.thanks-section,
+.footer-signature {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  border-radius: 36px;
+  padding: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(31, 106, 86, 0.12), transparent 40%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 16px,
+      rgba(255, 255, 255, 0.14) 16px,
+      rgba(255, 255, 255, 0.14) 18px
+    );
+  pointer-events: none;
+}
+
+.topbar,
+.hero-content,
+.article-section,
+.tips-section,
+.thanks-section,
+.footer-signature {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.page-toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+
+.toggle-shell {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: rgba(255, 250, 241, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.toggle-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.toggle-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(35, 48, 45, 0.12);
+  box-shadow: 0 8px 18px rgba(35, 48, 45, 0.12);
+  background: #000;
+}
+
+.theme-switch {
+  --toggle-size: 30px;
+  --container-width: 5.625em;
+  --container-height: 2.5em;
+  --container-radius: 6.25em;
+  --container-light-bg: #3D7EAE;
+  --container-night-bg: #1D1F2C;
+  --circle-container-diameter: 3.375em;
+  --sun-moon-diameter: 2.125em;
+  --sun-bg: #ECCA2F;
+  --moon-bg: #C4C9D1;
+  --spot-color: #959DB1;
+  --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+  --stars-color: #fff;
+  --clouds-color: #F3FDFF;
+  --back-clouds-color: #AACADF;
+  --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+  --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+}
+
+.theme-switch,
+.theme-switch *,
+.theme-switch *::before,
+.theme-switch *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-size: var(--toggle-size);
+}
+
+.theme-switch__checkbox {
+  display: none;
+}
+
+.theme-switch__container {
+  width: var(--container-width);
+  height: var(--container-height);
+  background-color: var(--container-light-bg);
+  border-radius: var(--container-radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+  transition: var(--transition);
+  position: relative;
+}
+
+.theme-switch__container::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+  border-radius: var(--container-radius);
+}
+
+.theme-switch__circle-container {
+  width: var(--circle-container-diameter);
+  height: var(--circle-container-diameter);
+  background-color: rgba(255, 255, 255, 0.1);
+  position: absolute;
+  left: var(--circle-container-offset);
+  top: var(--circle-container-offset);
+  border-radius: var(--container-radius);
+  box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+  display: flex;
+  transition: var(--circle-transition);
+  pointer-events: none;
+}
+
+.theme-switch__sun-moon-container {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  width: var(--sun-moon-diameter);
+  height: var(--sun-moon-diameter);
+  margin: auto;
+  border-radius: var(--container-radius);
+  background-color: var(--sun-bg);
+  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+  filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.theme-switch__moon {
+  transform: translateX(100%);
+  width: 100%;
+  height: 100%;
+  background-color: var(--moon-bg);
+  border-radius: inherit;
+  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+  transition: var(--transition);
+  position: relative;
+}
+
+.theme-switch__spot {
+  position: absolute;
+  top: 0.75em;
+  left: 0.312em;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: var(--container-radius);
+  background-color: var(--spot-color);
+  box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+}
+
+.theme-switch__spot:nth-of-type(2) {
+  width: 0.375em;
+  height: 0.375em;
+  top: 0.937em;
+  left: 1.375em;
+}
+
+.theme-switch__spot:nth-of-type(3) {
+  width: 0.25em;
+  height: 0.25em;
+  top: 0.312em;
+  left: 0.812em;
+}
+
+.theme-switch__clouds {
+  width: 1.25em;
+  height: 1.25em;
+  background-color: var(--clouds-color);
+  border-radius: var(--container-radius);
+  position: absolute;
+  bottom: -0.625em;
+  left: 0.312em;
+  box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+  transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+}
+
+.theme-switch__stars-container {
+  position: absolute;
+  color: var(--stars-color);
+  top: -100%;
+  left: 0.312em;
+  width: 2.75em;
+  height: auto;
+  transition: var(--transition);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container {
+  background-color: var(--container-night-bg);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
+  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container:hover {
+  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
+}
+
+.theme-switch__circle-container:hover {
+  left: calc(var(--circle-container-offset) + 0.187em);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon {
+  transform: translate(0);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds {
+  bottom: -4.062em;
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.brand {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(31, 106, 86, 0.15);
+}
+
+.top-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.initiative-banner {
+  margin-bottom: 24px;
+  padding: 16px 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(35, 48, 45, 0.12);
+  color: #000;
+  font-size: clamp(1.2rem, 2.3vw, 2rem);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.6;
+}
+
+body.night-mode .brand {
+  background: rgba(20, 30, 46, 0.92);
+  border-color: rgba(144, 216, 192, 0.2);
+}
+
+body.night-mode .initiative-banner {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(35, 48, 45, 0.12);
+  color: #000;
+}
+
+body.night-mode .hero::before {
+  background:
+    linear-gradient(120deg, rgba(83, 152, 133, 0.12), transparent 40%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 16px,
+      rgba(255, 255, 255, 0.05) 16px,
+      rgba(255, 255, 255, 0.05) 18px
+    );
+}
+
+body.night-mode .hero-visual-frame,
+body.night-mode .stat-card,
+body.night-mode .article-card,
+body.night-mode .tip-box,
+body.night-mode .thanks-card,
+body.night-mode .image-card,
+body.night-mode .thanks-placeholder,
+body.night-mode .signature-card {
+  background: rgba(17, 24, 37, 0.78);
+  border-color: rgba(237, 243, 255, 0.08);
+}
+
+body.night-mode .accent-one {
+  background: linear-gradient(180deg, rgba(18, 29, 43, 0.9), rgba(14, 39, 47, 0.92));
+}
+
+body.night-mode .accent-two {
+  background: linear-gradient(180deg, rgba(18, 29, 43, 0.9), rgba(50, 37, 19, 0.92));
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--secondary);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4vw, 4.2rem);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.95;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stat-card,
+.article-card,
+.tip-box,
+.thanks-card,
+.image-card {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(35, 48, 45, 0.08);
+  box-shadow: 0 14px 30px rgba(35, 48, 45, 0.08);
+}
+
+.stat-card {
+  padding: 18px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.stat-card span {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.hero-visual-frame {
+  border-radius: 32px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 247, 236, 0.9));
+  border: 1px solid rgba(35, 48, 45, 0.08);
+  box-shadow: 0 18px 38px rgba(35, 48, 45, 0.1);
+}
+
+.hero-visual-frame img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.image-strip {
+  margin: 26px 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.image-card {
+  overflow: hidden;
+}
+
+.image-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #f2f0ea;
+}
+
+.image-card figcaption {
+  padding: 18px 20px 20px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.accent-one {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(237, 247, 241, 0.92));
+}
+
+.accent-two {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(252, 242, 223, 0.92));
+}
+
+.article-section,
+.tips-section,
+.thanks-section {
+  margin-top: 26px;
+  border-radius: 32px;
+  padding: 32px;
+}
+
+.footer-signature {
+  margin-top: 26px;
+  border-radius: 32px;
+  padding: 26px 32px;
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.signature-card {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(35, 48, 45, 0.08);
+  box-shadow: 0 14px 30px rgba(35, 48, 45, 0.08);
+  padding: 22px 24px;
+}
+
+.signature-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.signature-value {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.9;
+  font-weight: 700;
+}
+
+.signature-card--developers {
+  grid-column: 1 / -1;
+}
+
+.developer-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.developer-profile {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 239, 228, 0.92));
+  border: 1px solid rgba(35, 48, 45, 0.08);
+  box-shadow: 0 14px 26px rgba(35, 48, 45, 0.08);
+}
+
+.developer-profile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.developer-profile figcaption {
+  padding: 18px 20px 20px;
+}
+
+.developer-name {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.developer-role {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  margin-bottom: 0;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.article-card {
+  padding: 24px;
+}
+
+.article-card.wide {
+  grid-column: span 2;
+}
+
+.article-card p,
+.article-card li,
+.tip-box p,
+.thanks-placeholder p {
+  margin: 0;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+.article-card p + p {
+  margin-top: 14px;
+}
+
+.article-card ul {
+  margin: 0;
+  padding-right: 18px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.tip-box {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tip-box::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  left: -28px;
+  bottom: -28px;
+  border-radius: 50%;
+  background: rgba(214, 146, 55, 0.12);
+}
+
+.tip-number {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.thanks-card {
+  padding: 28px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(244, 238, 225, 0.94));
+}
+
+.thanks-note {
+  margin: 0 0 18px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.thanks-placeholder {
+  border: 2px dashed rgba(31, 106, 86, 0.28);
+  border-radius: 24px;
+  padding: 26px;
+  background: rgba(255, 252, 246, 0.86);
+}
+
+.thanks-placeholder h3 {
+  margin-bottom: 12px;
+}
+
+.thanks-slider {
+  display: grid;
+  gap: 18px;
+}
+
+.thanks-toolbar h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.thanks-toolbar p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.thanks-track {
+  display: flex;
+  justify-content: center;
+}
+
+.thanks-honoree {
+  width: min(320px, 100%);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(35, 48, 45, 0.08);
+  box-shadow: 0 16px 34px rgba(35, 48, 45, 0.1);
+}
+
+.thanks-honoree img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.thanks-honoree figcaption {
+  padding: 14px 16px 18px;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .hero-content,
+  .image-strip,
+  .article-grid,
+  .tips-grid,
+  .signature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .article-card.wide {
+    grid-column: auto;
+  }
+
+  .image-card img {
+    height: auto;
+  }
+
+  .developer-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 20px, 100%);
+    margin: 12px auto 28px;
+  }
+
+  .page-toolbar {
+    margin-bottom: 12px;
+  }
+
+  .toggle-shell {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 14px;
+  }
+
+  .hero,
+  .article-section,
+  .tips-section,
+  .thanks-section,
+  .footer-signature {
+    border-radius: 24px;
+    padding: 20px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .hero-visual-frame img {
+    height: 260px;
+  }
+
+  .lead,
+  .article-card p,
+  .article-card li,
+  .tip-box p,
+  .thanks-placeholder p,
+  .thanks-toolbar p,
+  .thanks-honoree figcaption {
+    font-size: 0.98rem;
+  }
+}
+
+</style>
+<body class="loading-active">
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-card">
+      <p class="loading-title">مبادرة شمال الجيزة التعليمية</p>
+      <div class="loading-row">
+        <div class="loader">
+          <svg viewBox="0 0 80 80">
+            <circle r="32" cy="40" cx="40"></circle>
+          </svg>
+        </div>
+
+        <div class="loader triangle">
+          <svg viewBox="0 0 86 80">
+            <polygon points="43 8 79 72 7 72"></polygon>
+          </svg>
+        </div>
+
+        <div class="loader">
+          <svg viewBox="0 0 80 80">
+            <rect height="64" width="64" y="8" x="8"></rect>
+          </svg>
+        </div>
+      </div>
+      <p class="loading-subtitle">جارِ تحميل الصفحة، برجاء الانتظار 10 ثوانٍ...</p>
+    </div>
+  </div>
+
+  <div class="page-shell page-content">
+    <div class="page-toolbar">
+      <div class="toggle-shell">
+        <span class="toggle-label">تغيير الإضاءة</span>
+        <label class="theme-switch" for="theme-toggle">
+          <input id="theme-toggle" type="checkbox" class="theme-switch__checkbox">
+          <div class="theme-switch__container">
+            <div class="theme-switch__clouds"></div>
+            <div class="theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="theme-switch__circle-container">
+              <div class="theme-switch__sun-moon-container">
+                <div class="theme-switch__moon">
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+    <header class="hero">
+      <nav class="topbar">
+        <span class="brand">وعي الطاقة</span>
+        <a class="top-link" href="#thanks">قسم الشكر</a>
+      </nav>
+
+      <div class="initiative-banner">مبادرة إدارة شمال الجيزة التعليمية للتحكم في أستهلاك الكهرباء</div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">واجهة تعريفية ومقال توعوي</p>
+          <h1>ترشيد الطاقة في المنشآت التعليمية</h1>
+          <p class="lead">
+            تمثل المدارس والجامعات بيئات حيوية تستهلك الطاقة بشكل يومي، ولذلك فإن تبني
+            سلوكيات واعية وتقنيات ذكية يساعد على تقليل الهدر وخفض التكاليف وخلق بيئة
+            تعليمية أكثر استدامة وراحة للطلاب والمعلمين.
+          </p>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong>إضاءة ذكية</strong>
+              <span> بأستخدام مصابيح تعمل بلطاقة الشمسية </span>
+            </article>
+            <article class="stat-card">
+              <strong>تهوية أفضل</strong>
+              <span>الاستفادة من الإضاءة والهواء الطبيعيين تحد من الاعتماد على الأجهزة.</span>
+            </article>
+            <article class="stat-card">
+              <strong>سلوك جماعي</strong>
+              <span>مشاركة الطلبة والعاملين تصنع أثرًا مستمرًا يتجاوز الحلول المؤقتة.</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-frame">
+            <img src="assets/energy-awareness-building.jpeg" alt="صورة مبنى تعليمي ضمن واجهة وعي الطاقة">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="image-strip" aria-label="صور توضيحية">
+        <figure class="image-card accent-one">
+          <img src="assets/renewable-energy-light.jpeg" alt="مصباح يعمل بالطاقة الشمسية في مبنى تعليمي">
+          <figcaption>الطاقة المتجددة تدعم مستقبلًا تعليميًا أكثر استدامة و ذلك من خلال أستخدام مصابيح تعتمد علي الطاقة الشمسية .</figcaption>
+        </figure>
+        <figure class="image-card accent-two">
+          <img src="Saving-Electricity-_-Cover-ar05032024.jpg" alt="إضاءة ذكية داخل فصل دراسي">
+          <figcaption>الإضاءة المناسبة ترفع التركيز وتخفض الفاتورة في الوقت نفسه.</figcaption>
+        </figure>
+      </section>
+
+      <section class="article-section">
+        <div class="section-heading">
+          <p class="eyebrow">المقال</p>
+          <h2>كيف نطبق ترشيد الطاقة داخل المنشآت التعليمية؟</h2>
+        </div>
+
+        <div class="article-grid">
+          <article class="article-card wide">
+            <h3>أهمية ترشيد الطاقة</h3>
+            <p>
+              ترشيد الطاقة لا يعني تقليل جودة الخدمات التعليمية، بل يعني استخدام الموارد
+              بكفاءة أعلى. فعندما يتم تشغيل الإنارة والتكييف والأجهزة وفق الحاجة الفعلية،
+              تصبح المنشأة أكثر قدرة على إدارة ميزانيتها، كما تنخفض الانبعاثات المرتبطة
+              بالاستهلاك المفرط للطاقة.
+            </p>
+            <p>
+              كما يسهم هذا التوجه في ترسيخ ثقافة المسؤولية البيئية لدى الطلبة، حيث تصبح
+              المدرسة أو الجامعة نموذجًا عمليًا يربط بين التعلم النظري والسلوك اليومي
+              الإيجابي.
+            </p>
+          </article>
+
+          <article class="article-card">
+            <h3>وسائل عملية</h3>
+            <ul>
+              <li>إطفاء الإضاءة والأجهزة غير المستخدمة فورًا بعد انتهاء الحصص أو الأنشطة.</li>
+              <li>استبدال المصابيح التقليدية بمصابيح LED ذات الكفاءة العالية.</li>
+            </ul>
+          </article>
+
+          <article class="article-card">
+            <h3>دور المجتمع التعليمي</h3>
+            <p>
+              نجاح خطط الترشيد يعتمد على الجميع: الإدارة، المعلمون، الطلبة، والطاقم الفني.
+              ويمكن تعزيز ذلك من خلال لوحات إرشادية، مسابقات توعوية، وبرامج تشجع على
+              تبني العادات الصحيحة في استخدام الطاقة.
+            </p>
+          </article>
+
+          <article class="article-card">
+            <h3>نتائج متوقعة</h3>
+            <p>
+              عند الالتزام بخطة واضحة للترشيد، يمكن ملاحظة تحسن في كفاءة التشغيل، وانخفاض
+              في النفقات، ورفع مستوى الوعي البيئي داخل المؤسسة. هذه النتائج تجعل المنشأة
+              التعليمية أكثر استعدادًا للمستقبل وأكثر انسجامًا مع مبادئ التنمية المستدامة.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="tips-section">
+        <div class="section-heading">
+          <p class="eyebrow">خطوات سريعة</p>
+          <h2>مبادرات يمكن البدء بها اليوم</h2>
+        </div>
+
+        <div class="tips-grid">
+          <article class="tip-box">
+            <span class="tip-number">01</span>
+            <h3>مراقبة الاستهلاك</h3>
+            <p>تتبع أوقات الذروة يساعد على اكتشاف مصادر الهدر ووضع حلول دقيقة.</p>
+          </article>
+          <article class="tip-box">
+            <span class="tip-number">02</span>
+            <h3>التوعية المستمرة</h3>
+            <p>الرسائل القصيرة والأنشطة المدرسية تحفز الطلبة على المشاركة الفعلية.</p>
+          </article>
+          <article class="tip-box">
+            <span class="tip-number">03</span>
+            <h3>الاعتماد على الضوء الطبيعي</h3>
+            <p>فتح النوافذ وتنظيم استخدام الفصول يقللان الحاجة للإنارة الصناعية نهارًا.</p >
+          </article>
+        </div>
+      </section>
+
+      <section class="thanks-section" id="thanks">
+        <div class="section-heading">
+          <h5>  نتقدم بخالص الشكر والتقدير إلى الأستاذة/ سامية إسماعيل
+المدير العام على مستوى إدارة شمال الجيزة،
+وذلك تقديرًا لجهودها المتميزة واهتمامها بكافة أركان الإدارة، وحرصها الدائم على تطوير منظومة العمل والارتقاء بها.
+
+كما نثمن فكرتها الموحّدة لترشيد استهلاك الكهرباء، والتي تعكس وعيًا كبيرًا بالمسؤولية وحرصًا على تحقيق الاستفادة المثلى من الموارد، بما يسهم في دعم جهود الدولة نحو التنمية المستدامة.
+
+ونُشيد كذلك بمبادرتها الرائدة باستخدام المصابيح التي تعمل بالطاقة الشمسية في المدارس، والتي تُعد خطوة مبتكرة نحو تعزيز الاعتماد على الطاقة النظيفة وترسيخ ثقافة الاستدامة لدى الأجيال القادمة.
+
+مع خالص الأمنيات بدوام التوفيق والنجاح، ومزيد من التقدم والإنجاز.</h5>
+        </div>
+
+        <div class="thanks-card">
+          <div class="thanks-slider">
+            <div class="thanks-toolbar">
+              <div>
+
+              </div>
+            </div>
+            <div class="thanks-track" id="thanks-track">
+              <figure class="thanks-honoree">
+                <img src="assets/thanks-2.jpeg" alt="صورة الشكر والتقدير">
+                <figcaption>الأستاذة/ سامية أسماعيل</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="footer-signature" aria-label="بيانات الاسم والمنشأ">
+        <div class="signature-grid">
+          <div class="signature-card signature-card--developers">
+            <span class="signature-label">Website Developers</span>
+            <p class="signature-value">Meet the team behind this website.</p>
+            <div class="developer-gallery">
+              <figure class="developer-profile">
+                <img src="assets/developer-1.jpeg" alt="صورة مطور الموقع الأول">
+                <figcaption>
+                  <span class="developer-name">Developer 01</span>
+                  <span class="developer-role">Website Developer</span>
+                </figcaption>
+              </figure>
+              <figure class="developer-profile">
+                <img src="assets/developer-2.jpeg" alt="صورة مطور الموقع الثاني">
+                <figcaption>
+                  <span class="developer-name">Developer 02</span>
+                  <span class="developer-role">Website Developer</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const loadingScreen = document.getElementById("loading-screen");
+    const lightingToggle = document.getElementById("theme-toggle");
+    const storedMode = localStorage.getItem("lighting-mode");
+
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (loadingScreen) {
+          loadingScreen.classList.add("is-hidden");
+        }
+
+        document.body.classList.remove("loading-active");
+      }, 10000);
+    });
+
+    if (lightingToggle) {
+      if (storedMode === "night") {
+        document.body.classList.add("night-mode");
+        lightingToggle.checked = true;
+      }
+
+      lightingToggle.addEventListener("change", function () {
+        const isNightMode = lightingToggle.checked;
+        document.body.classList.toggle("night-mode", isNightMode);
+        localStorage.setItem("lighting-mode", isNightMode ? "night" : "day");
+      });
+    }
+
+  </script>
+</body>
+</html>
